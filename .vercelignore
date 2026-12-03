@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.git/
+.venv/
+venv/
+data/raw/
+reports/
+models/vehicle_price_model.pkl

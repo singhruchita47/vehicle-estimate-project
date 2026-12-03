@@ -1,0 +1,407 @@
+{% extends "base.html" %}
+
+{% block title %}Vehicle Comparison Tool - AutoValuate AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-2 border-bottom">
+        <div>
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-primary-subtle text-primary rounded-pill mb-2 small fw-semibold">
+                <i class="fa-solid fa-scale-balanced"></i> Side-by-Side Comparison
+            </div>
+            <h2 class="font-heading fw-bold text-dark mb-1">Used Vehicle Valuation Comparator</h2>
+            <p class="text-muted small mb-0">Evaluate two distinct vehicle configurations to contrast resale valuations, depreciation impact, and usage efficiency</p>
+        </div>
+        <div class="mt-3 mt-md-0 d-flex gap-2">
+            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="loadComparisonPreset('swift_i20')">
+                <i class="fa-solid fa-bolt me-1"></i> Swift vs i20
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="loadComparisonPreset('city_verna')">
+                <i class="fa-solid fa-bolt me-1"></i> City vs Verna
+            </button>
+        </div>
+    </div>
+
+    <!-- Comparison Inputs -->
+    <div class="row g-4 mb-4">
+        <!-- Vehicle A Column -->
+        <div class="col-lg-6">
+            <div class="custom-card p-4 border-top border-4 border-primary">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <h5 class="font-heading fw-bold mb-0 text-primary">
+                        <i class="fa-solid fa-car me-2"></i>Vehicle A (Reference Car)
+                    </h5>
+                    <span class="badge bg-primary-subtle text-primary">Option 1</span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Brand / Company</label>
+                    <select class="form-select" id="carA_company">
+                        {% for c in companies %}
+                        <option value="{{ c }}" {% if c == 'Maruti' %}selected{% endif %}>{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Model</label>
+                    <select class="form-select" id="carA_model">
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label">Year of Manufacture</label>
+                        <input type="number" class="form-control" id="carA_year" value="2016" min="1995" max="2024">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Kilometres Driven</label>
+                        <input type="number" class="form-control" id="carA_kms" value="45000" min="0" max="500000" step="1000">
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Fuel Type</label>
+                    <div class="row g-2 fuel-selector">
+                        <div class="col-4">
+                            <input type="radio" id="carA_fuel_petrol" name="carA_fuel" value="Petrol" checked>
+                            <label for="carA_fuel_petrol">
+                                <i class="fa-solid fa-fire-flame-simple"></i>
+                                <span>Petrol</span>
+                            </label>
+                        </div>
+                        <div class="col-4">
+                            <input type="radio" id="carA_fuel_diesel" name="carA_fuel" value="Diesel">
+                            <label for="carA_fuel_diesel">
+                                <i class="fa-solid fa-oil-can"></i>
+                                <span>Diesel</span>
+                            </label>
+                        </div>
+                        <div class="col-4">
+                            <input type="radio" id="carA_fuel_lpg" name="carA_fuel" value="LPG">
+                            <label for="carA_fuel_lpg">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span>LPG</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vehicle B Column -->
+        <div class="col-lg-6">
+            <div class="custom-card p-4 border-top border-4 border-success">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <h5 class="font-heading fw-bold mb-0 text-success">
+                        <i class="fa-solid fa-car me-2"></i>Vehicle B (Comparison Target)
+                    </h5>
+                    <span class="badge bg-success-subtle text-success">Option 2</span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Brand / Company</label>
+                    <select class="form-select" id="carB_company">
+                        {% for c in companies %}
+                        <option value="{{ c }}" {% if c == 'Hyundai' %}selected{% endif %}>{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Model</label>
+                    <select class="form-select" id="carB_model">
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label">Year of Manufacture</label>
+                        <input type="number" class="form-control" id="carB_year" value="2018" min="1995" max="2024">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Kilometres Driven</label>
+                        <input type="number" class="form-control" id="carB_kms" value="32000" min="0" max="500000" step="1000">
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Fuel Type</label>
+                    <div class="row g-2 fuel-selector">
+                        <div class="col-4">
+                            <input type="radio" id="carB_fuel_petrol" name="carB_fuel" value="Petrol" checked>
+                            <label for="carB_fuel_petrol">
+                                <i class="fa-solid fa-fire-flame-simple"></i>
+                                <span>Petrol</span>
+                            </label>
+                        </div>
+                        <div class="col-4">
+                            <input type="radio" id="carB_fuel_diesel" name="carB_fuel" value="Diesel">
+                            <label for="carB_fuel_diesel">
+                                <i class="fa-solid fa-oil-can"></i>
+                                <span>Diesel</span>
+                            </label>
+                        </div>
+                        <div class="col-4">
+                            <input type="radio" id="carB_fuel_lpg" name="carB_fuel" value="LPG">
+                            <label for="carB_fuel_lpg">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span>LPG</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Run Comparison Button -->
+    <div class="text-center mb-5">
+        <button type="button" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold shadow-sm" id="btnRunComparison">
+            <i class="fa-solid fa-scale-balanced me-2"></i> Compare Resale Valuations Now
+        </button>
+    </div>
+
+    <!-- Comparison Results View -->
+    <div id="comparisonResults" class="d-none animate-fade-in">
+        <!-- Summary Verdict Banner -->
+        <div class="alert alert-primary border-primary-subtle p-4 rounded-4 shadow-sm mb-4">
+            <div class="d-flex align-items-center gap-3">
+                <div class="p-3 bg-primary text-white rounded-circle">
+                    <i class="fa-solid fa-award fa-2x"></i>
+                </div>
+                <div>
+                    <h5 class="alert-heading font-heading fw-bold mb-1" id="verdictTitle">Comparative Valuation Analysis</h5>
+                    <p class="mb-0 fs-6" id="verdictDescription">Analyzing vehicles...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Side-by-Side Cards -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="custom-card p-4 text-center border-top border-4 border-primary">
+                    <span class="badge bg-primary-subtle text-primary px-3 py-1 rounded-pill mb-2">Vehicle A Valuation</span>
+                    <h4 class="font-heading fw-bold text-dark mb-1" id="resA_name">Maruti Suzuki Swift</h4>
+                    <div class="display-6 fw-bold text-primary font-heading my-2" id="resA_price">₹ 3.10 L</div>
+                    <div class="text-muted small mb-3" id="resA_exact">₹ 3,10,000</div>
+                    <div class="p-2 bg-light rounded text-muted small">
+                        Fair Range: <strong class="text-dark" id="resA_range">₹ 2.7 L - 3.4 L</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="custom-card p-4 text-center border-top border-4 border-success">
+                    <span class="badge bg-success-subtle text-success px-3 py-1 rounded-pill mb-2">Vehicle B Valuation</span>
+                    <h4 class="font-heading fw-bold text-dark mb-1" id="resB_name">Hyundai Grand i10</h4>
+                    <div class="display-6 fw-bold text-success font-heading my-2" id="resB_price">₹ 3.85 L</div>
+                    <div class="text-muted small mb-3" id="resB_exact">₹ 3,85,000</div>
+                    <div class="p-2 bg-light rounded text-muted small">
+                        Fair Range: <strong class="text-dark" id="resB_range">₹ 3.4 L - 4.3 L</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparative Feature Matrix -->
+        <div class="custom-card p-4 mb-4">
+            <h5 class="font-heading fw-bold mb-3 pb-2 border-bottom">
+                <i class="fa-solid fa-table-columns text-primary me-2"></i>Head-to-Head Specification Matrix
+            </h5>
+            <div class="table-responsive">
+                <table class="table table-custom align-middle">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th class="text-center text-primary">Vehicle A</th>
+                            <th class="text-center text-success">Vehicle B</th>
+                            <th class="text-center">Variance / Advantage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matrixTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Init Brand dropdowns for Car A & Car B
+        initCascadeDropdown('carA_company', 'carA_model');
+        initCascadeDropdown('carB_company', 'carB_model');
+
+        document.getElementById('btnRunComparison').addEventListener('click', runVehicleComparison);
+    });
+
+    async function initCascadeDropdown(companyId, modelId) {
+        const compElem = document.getElementById(companyId);
+        await updateModelsFor(compElem.value, modelId);
+        compElem.addEventListener('change', async (e) => {
+            await updateModelsFor(e.target.value, modelId);
+        });
+    }
+
+    async function updateModelsFor(brand, targetSelectId) {
+        const select = document.getElementById(targetSelectId);
+        select.innerHTML = '<option value="">Loading...</option>';
+        try {
+            const resp = await fetch(`/api/models?brand=${encodeURIComponent(brand)}`);
+            const data = await resp.json();
+            select.innerHTML = '';
+            if (data.models && data.models.length > 0) {
+                data.models.forEach(m => {
+                    const opt = document.createElement('option');
+                    opt.value = m;
+                    opt.textContent = m;
+                    select.appendChild(opt);
+                });
+            } else {
+                select.innerHTML = `<option value="${brand}">${brand}</option>`;
+            }
+        } catch (err) {
+            console.error('Failed to load models:', err);
+        }
+    }
+
+    async function runVehicleComparison() {
+        const carA = {
+            company: document.getElementById('carA_company').value,
+            name: document.getElementById('carA_model').value,
+            year: document.getElementById('carA_year').value,
+            kms_driven: document.getElementById('carA_kms').value,
+            fuel_type: document.querySelector('input[name="carA_fuel"]:checked').value
+        };
+
+        const carB = {
+            company: document.getElementById('carB_company').value,
+            name: document.getElementById('carB_model').value,
+            year: document.getElementById('carB_year').value,
+            kms_driven: document.getElementById('carB_kms').value,
+            fuel_type: document.querySelector('input[name="carB_fuel"]:checked').value
+        };
+
+        const btn = document.getElementById('btnRunComparison');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Comparing...';
+
+        try {
+            const resp = await fetch('/api/compare', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ car_a: carA, car_b: carB })
+            });
+            const data = await resp.json();
+
+            if (data.success) {
+                const a = data.car_a;
+                const b = data.car_b;
+
+                document.getElementById('resA_name').textContent = `${a.year} ${a.model}`;
+                document.getElementById('resA_price').textContent = a.formatted_price;
+                document.getElementById('resA_exact').textContent = `₹ ${a.predicted_price.toLocaleString()}`;
+                document.getElementById('resA_range').textContent = a.formatted_range;
+
+                document.getElementById('resB_name').textContent = `${b.year} ${b.model}`;
+                document.getElementById('resB_price').textContent = b.formatted_price;
+                document.getElementById('resB_exact').textContent = `₹ ${b.predicted_price.toLocaleString()}`;
+                document.getElementById('resB_range').textContent = b.formatted_range;
+
+                document.getElementById('verdictDescription').textContent = data.verdict;
+
+                // Build Table Matrix
+                const ageDiff = a.vehicle_age - b.vehicle_age;
+                const kmsDiff = a.kms_driven - b.kms_driven;
+
+                const matrixHtml = `
+                    <tr>
+                        <td><strong>Manufacturing Year</strong></td>
+                        <td class="text-center">${a.year}</td>
+                        <td class="text-center">${b.year}</td>
+                        <td class="text-center">${ageDiff === 0 ? 'Same Age' : (ageDiff > 0 ? `Car B is ${Math.abs(ageDiff)} yrs newer` : `Car A is ${Math.abs(ageDiff)} yrs newer`)}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vehicle Age</strong></td>
+                        <td class="text-center">${a.vehicle_age} yrs</td>
+                        <td class="text-center">${b.vehicle_age} yrs</td>
+                        <td class="text-center">${Math.abs(ageDiff)} yrs difference</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kilometres Driven</strong></td>
+                        <td class="text-center">${a.kms_driven.toLocaleString()} km</td>
+                        <td class="text-center">${b.kms_driven.toLocaleString()} km</td>
+                        <td class="text-center">${kmsDiff === 0 ? 'Identical' : (kmsDiff > 0 ? `Car B has ${Math.abs(kmsDiff).toLocaleString()} km less` : `Car A has ${Math.abs(kmsDiff).toLocaleString()} km less`)}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fuel Type</strong></td>
+                        <td class="text-center">${a.fuel_type}</td>
+                        <td class="text-center">${b.fuel_type}</td>
+                        <td class="text-center">${a.fuel_type === b.fuel_type ? 'Identical Fuel' : `${a.fuel_type} vs ${b.fuel_type}`}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Annual Usage Intensity</strong></td>
+                        <td class="text-center">${a.annual_kms.toLocaleString()} km/yr</td>
+                        <td class="text-center">${b.annual_kms.toLocaleString()} km/yr</td>
+                        <td class="text-center">${a.annual_kms < b.annual_kms ? 'Car A has lower annual wear' : 'Car B has lower annual wear'}</td>
+                    </tr>
+                    <tr class="table-light fw-bold">
+                        <td><strong>Valuation Difference</strong></td>
+                        <td class="text-center text-primary">${a.formatted_price}</td>
+                        <td class="text-center text-success">${b.formatted_price}</td>
+                        <td class="text-center text-danger">Δ ₹ ${data.abs_price_diff.toLocaleString()} (${Math.abs(data.pct_diff)}%)</td>
+                    </tr>
+                `;
+                document.getElementById('matrixTableBody').innerHTML = matrixHtml;
+
+                document.getElementById('comparisonResults').classList.remove('d-none');
+                document.getElementById('comparisonResults').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert('Comparison error: ' + data.error);
+            }
+        } catch (err) {
+            console.error('Error during comparison:', err);
+            alert('Failed to execute comparison request.');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-scale-balanced me-2"></i> Compare Resale Valuations Now';
+        }
+    }
+
+    async function loadComparisonPreset(preset) {
+        if (preset === 'swift_i20') {
+            document.getElementById('carA_company').value = 'Maruti';
+            await updateModelsFor('Maruti', 'carA_model');
+            document.getElementById('carA_year').value = 2016;
+            document.getElementById('carA_kms').value = 45000;
+            document.getElementById('carA_fuel_petrol').checked = true;
+
+            document.getElementById('carB_company').value = 'Hyundai';
+            await updateModelsFor('Hyundai', 'carB_model');
+            document.getElementById('carB_year').value = 2018;
+            document.getElementById('carB_kms').value = 35000;
+            document.getElementById('carB_fuel_petrol').checked = true;
+        } else if (preset === 'city_verna') {
+            document.getElementById('carA_company').value = 'Honda';
+            await updateModelsFor('Honda', 'carA_model');
+            document.getElementById('carA_year').value = 2015;
+            document.getElementById('carA_kms').value = 55000;
+            document.getElementById('carA_fuel_petrol').checked = true;
+
+            document.getElementById('carB_company').value = 'Hyundai';
+            await updateModelsFor('Hyundai', 'carB_model');
+            document.getElementById('carB_year').value = 2017;
+            document.getElementById('carB_kms').value = 40000;
+            document.getElementById('carB_fuel_diesel').checked = true;
+        }
+        await runVehicleComparison();
+    }
+</script>
+{% endblock %}

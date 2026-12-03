@@ -1,0 +1,31 @@
+{
+    "raw_records": 892,
+    "final_records": 719,
+    "removed_records": 173,
+    "unique_companies": 25,
+    "unique_models": 254,
+    "min_price": 30000,
+    "max_price": 3100000,
+    "median_price": 290000,
+    "mean_price": 390894.73,
+    "min_kms": 0,
+    "max_kms": 400000,
+    "median_kms": 42000,
+    "fuel_distribution": {
+        "Petrol": 388,
+        "Diesel": 329,
+        "LPG": 2
+    },
+    "top_companies": {
+        "Maruti": 199,
+        "Hyundai": 129,
+        "Mahindra": 77,
+        "Tata": 61,
+        "Honda": 51,
+        "Toyota": 34,
+        "Chevrolet": 33,
+        "Ford": 26,
+        "Renault": 26,
+        "Volkswagen": 17
+    }
+}

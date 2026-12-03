@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}ML Model Benchmark & Evaluation - AutoValuate AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-2 border-bottom">
+        <div>
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-primary-subtle text-primary rounded-pill mb-2 small fw-semibold">
+                <i class="fa-solid fa-brain"></i> Machine Learning Rigor
+            </div>
+            <h2 class="font-heading fw-bold text-dark mb-1">Model Benchmarking & Evaluation Hub</h2>
+            <p class="text-muted small mb-0">Empirical evaluation of 6 regression algorithms across 5-fold cross-validation, MAE, RMSE, and residual diagnostics</p>
+        </div>
+        <div class="mt-3 mt-md-0">
+            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fs-7">
+                <i class="fa-solid fa-trophy me-1"></i> Champion Model: {{ metrics.best_model }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Multi-Model Benchmark Table -->
+    <div class="custom-card p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+            <h5 class="font-heading fw-bold mb-0">
+                <i class="fa-solid fa-table me-2 text-primary"></i>Multi-Model Regression Comparison Matrix
+            </h5>
+            <small class="text-muted">Evaluated on identical held-out test data (N=144)</small>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-custom align-middle">
+                <thead>
+                    <tr>
+                        <th>Algorithm Name</th>
+                        <th class="text-center">Algorithm Family</th>
+                        <th class="text-center">Test R² Score</th>
+                        <th class="text-end">MAE (₹)</th>
+                        <th class="text-end">RMSE (₹)</th>
+                        <th class="text-center">5-Fold CV Mean R²</th>
+                        <th class="text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, m in metrics.all_models.items() %}
+                    <tr {% if name == metrics.best_model %}class="table-primary-subtle fw-bold"{% endif %}>
+                        <td class="fw-bold">
+                            {% if name == metrics.best_model %}
+                            <i class="fa-solid fa-crown text-warning me-1"></i>
+                            {% endif %}
+                            {{ name }}
+                        </td>
+                        <td class="text-center text-muted small">
+                            {% if 'Regression' in name or 'Lasso' in name %}
+                            Linear / Regularized
+                            {% elif 'Tree' in name %}
+                            Decision Tree
+                            {% elif 'Random' in name %}
+                            Ensemble Bagging
+                            {% else %}
+                            Ensemble Boosting
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <span class="badge {% if m.r2_score > 0.5 %}bg-success{% else %}bg-secondary{% endif %} px-2 py-1">
+                                {{ "%.4f"|format(m.r2_score) }}
+                            </span>
+                        </td>
+                        <td class="text-end text-dark">₹ {{ "{:,}".format(m.mae|int) }}</td>
+                        <td class="text-end text-dark">₹ {{ "{:,}".format(m.rmse|int) }}</td>
+                        <td class="text-center text-muted">{{ "%.4f"|format(m.cv_mean_r2) }} (±{{ "%.3f"|format(m.cv_std_r2) }})</td>
+                        <td class="text-center">
+                            {% if name == metrics.best_model %}
+                            <span class="badge bg-primary rounded-pill">Champion</span>
+                            {% else %}
+                            <span class="badge bg-light text-secondary border rounded-pill">Benchmarked</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Diagnostic Visualisations Grid -->
+    <h4 class="font-heading fw-bold mb-3 mt-5">
+        <i class="fa-solid fa-chart-area text-primary me-2"></i>Diagnostic Plots & Error Analysis
+    </h4>
+
+    <div class="row g-4 mb-4">
+        <!-- 1. Model Comparison Chart -->
+        <div class="col-lg-12">
+            <div class="custom-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="font-heading fw-bold mb-0">Comparative Performance Metrics (R², MAE, RMSE)</h5>
+                        <small class="text-muted">Horizontal comparative bars showcasing accuracy vs. error across all candidates</small>
+                    </div>
+                    <span class="badge bg-primary-subtle text-primary">Overview</span>
+                </div>
+                <div class="text-center">
+                    <img src="{{ url_for('static', filename='img/model_comparison.png') }}" alt="Model Comparison" class="img-fluid rounded border shadow-sm">
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Actual vs. Predicted -->
+        <div class="col-lg-6">
+            <div class="custom-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="font-heading fw-bold mb-0">Actual vs. Predicted Valuations</h5>
+                        <small class="text-muted">Proximity of test listings to 45° identity line</small>
+                    </div>
+                    <span class="badge bg-success-subtle text-success">Goodness of Fit</span>
+                </div>
+                <div class="text-center">
+                    <img src="{{ url_for('static', filename='img/actual_vs_predicted.png') }}" alt="Actual vs Predicted" class="img-fluid rounded border shadow-sm">
+                </div>
+                <div class="alert alert-light border small text-muted mt-3 mb-0">
+                    <i class="fa-solid fa-info-circle text-primary me-1"></i>
+                    Points closely tracking the dashed red line indicate accurate price estimation with minimal variance.
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Residual Plot -->
+        <div class="col-lg-6">
+            <div class="custom-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="font-heading fw-bold mb-0">Residual Error Distribution</h5>
+                        <small class="text-muted">Residuals (Actual - Predicted) vs. Fitted Values</small>
+                    </div>
+                    <span class="badge bg-info-subtle text-info">Homoscedasticity</span>
+                </div>
+                <div class="text-center">
+                    <img src="{{ url_for('static', filename='img/residual_plot.png') }}" alt="Residuals" class="img-fluid rounded border shadow-sm">
+                </div>
+                <div class="alert alert-light border small text-muted mt-3 mb-0">
+                    <i class="fa-solid fa-info-circle text-primary me-1"></i>
+                    Residual errors are well-centered around 0, confirming absence of systematic skew across standard budget vehicles.
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Depreciation Curve -->
+        <div class="col-lg-12">
+            <div class="custom-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="font-heading fw-bold mb-0">Empirical Price Depreciation Curve</h5>
+                        <small class="text-muted">Market value degradation trajectories across vehicle age and fuel categories</small>
+                    </div>
+                    <span class="badge bg-danger-subtle text-danger">Market Dynamics</span>
+                </div>
+                <div class="text-center">
+                    <img src="{{ url_for('static', filename='img/depreciation_curve.png') }}" alt="Depreciation Curve" class="img-fluid rounded border shadow-sm">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

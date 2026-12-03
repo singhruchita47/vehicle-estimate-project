@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+
+{% block title %}Project Documentation - AutoValuate AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-2 border-bottom">
+        <div>
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-primary-subtle text-primary rounded-pill mb-2 small fw-semibold">
+                <i class="fa-solid fa-book-open"></i> Project Guide Compliance
+            </div>
+            <h2 class="font-heading fw-bold text-dark mb-1">Vehicle Price Estimation Documentation</h2>
+            <p class="text-muted small mb-0">Comprehensive documentation of Problem Statement, EDA, Preprocessing, ML Architectures, and Evaluation</p>
+        </div>
+        <div class="mt-3 mt-md-0 d-flex gap-2">
+            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fs-7">
+                <i class="fa-solid fa-circle-check me-1"></i> All 5 Phases Complete
+            </span>
+        </div>
+    </div>
+
+    <!-- Navigation Pills for Phases -->
+    <ul class="nav nav-pills mb-4 p-2 bg-white custom-card gap-2" id="docTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active rounded-pill px-3 py-2 small fw-semibold" id="tab-overview-btn" data-bs-toggle="pill" data-bs-target="#tab-overview" type="button" role="tab">
+                <i class="fa-solid fa-info-circle me-1"></i> 1. Overview & Objectives
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-3 py-2 small fw-semibold" id="tab-eda-btn" data-bs-toggle="pill" data-bs-target="#tab-eda" type="button" role="tab">
+                <i class="fa-solid fa-magnifying-glass-chart me-1"></i> 2. EDA & Cleaning
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-3 py-2 small fw-semibold" id="tab-models-btn" data-bs-toggle="pill" data-bs-target="#tab-models" type="button" role="tab">
+                <i class="fa-solid fa-microchip me-1"></i> 3. Feature Engineering & ML
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-3 py-2 small fw-semibold" id="tab-eval-btn" data-bs-toggle="pill" data-bs-target="#tab-eval" type="button" role="tab">
+                <i class="fa-solid fa-chart-pie me-1"></i> 4. Evaluation & Diagnostics
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-3 py-2 small fw-semibold" id="tab-market-btn" data-bs-toggle="pill" data-bs-target="#tab-market" type="button" role="tab">
+                <i class="fa-solid fa-bullseye me-1"></i> 5. Architecture & Findings
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab Contents -->
+    <div class="tab-content" id="docTabsContent">
+        <!-- Tab 1: Overview & Objectives -->
+        <div class="tab-pane fade show active" id="tab-overview" role="tabpanel">
+            <div class="custom-card p-4 mb-4">
+                <h4 class="font-heading fw-bold text-dark mb-3">1. Project Overview & Problem Statement</h4>
+                <p class="text-secondary">
+                    Estimating a reasonable resale price for a pre-owned vehicle in the Indian automotive secondary market is inherently complex. Resale prices are governed by multi-dimensional interactions between <strong>manufacturer brand equity, vehicle model category, manufacturing year (depreciation rate), cumulative odometer usage (wear and tear), and powertrain fuel type (Petrol vs. Diesel vs. LPG/CNG)</strong>. Buyers risk overpaying for depreciated vehicles, while sellers risk undervaluing their assets without data-driven guidance.
+                </p>
+                <div class="alert alert-primary border-primary-subtle rounded-4 p-3 mb-4">
+                    <h6 class="fw-bold mb-1"><i class="fa-solid fa-bullseye me-2"></i>Project Mission Statement</h6>
+                    <p class="mb-0 small">
+                        To construct a machine learning system that ingests historical listing data, applies feature engineering and data cleansing, benchmarks multiple regression algorithms, and serves instantaneous price valuations in Indian Rupees (₹) alongside business intelligence market trends.
+                    </p>
+                </div>
+
+                <h5 class="font-heading fw-bold text-dark mb-3">Core Project Objectives & Fulfillment</h5>
+                <div class="table-responsive">
+                    <table class="table table-custom align-middle">
+                        <thead>
+                            <tr>
+                                <th style="width: 10%;">#</th>
+                                <th style="width: 50%;">Project Guide Objective</th>
+                                <th style="width: 40%;">Implementation in System</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Obj 1</strong></td>
+                                <td>Understand structure and characteristics of used-car listing data.</td>
+                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> Raw Quikr Indian car listing schema inspected (892 initial records).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Obj 2</strong></td>
+                                <td>Identify and handle missing, inconsistent, duplicate and invalid records.</td>
+                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> Filtered non-numeric years, non-numeric prices, scrubbed "kms", removed 96 duplicates.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Obj 3</strong></td>
+                                <td>Perform exploratory data analysis to understand vehicle pricing patterns.</td>
+                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> Computed brand distributions, age decay curves, odometer brackets.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Obj 4</strong></td>
+                                <td>Identify factors associated with differences in used-car prices.</td>
+                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> Assessed brand equity premiums, age depreciation impact, and fuel retention.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Obj 5</strong></td>
+                                <td>Apply feature engineering and preprocessing techniques.</td>
+                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> Engineered <code>vehicle_age</code>, <code>kms_per_year</code>, 3-word model standardization, OneHotEncoding.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Obj 6</strong></td>
+                                <td>Develop and compare multiple machine learning regression models.</td>
+                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> Trained & evaluated Linear Regression, Ridge, Lasso, Decision Tree, Random Forest, Gradient Boosting.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Obj 7</strong></td>
+                                <td>Evaluate model performance using appropriate regression metrics.</td>
+                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> Computed R², MAE (₹), RMSE (₹), and 5-Fold cross-validation across all models.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Obj 8</strong></td>
+                                <td>Build a system that accepts vehicle details and estimates its resale price.</td>
+                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> Responsive web application with dynamic cascading brand/model selects.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Obj 9</strong></td>
+                                <td>Develop interactive visualisations to explore used-car market trends.</td>
+                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> Real-time Chart.js interactive charts and high-resolution diagnostic plots.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Obj 10</strong></td>
+                                <td>Present findings through a dashboard or web application.</td>
+                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> AutoValuate AI web application with 6 dedicated portals.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: EDA & Cleaning -->
+        <div class="tab-pane fade" id="tab-eda" role="tabpanel">
+            <div class="custom-card p-4 mb-4">
+                <h4 class="font-heading fw-bold text-dark mb-3">2. Exploratory Data Analysis & Data Cleansing</h4>
+                
+                <h6 class="fw-bold text-primary mb-2">Raw Dataset Anomalies Identified:</h6>
+                <ul class="text-secondary small">
+                    <li><strong>Year Column Inconsistencies:</strong> Scraped titles contained non-year strings (e.g. <em>"Zest", "sale", "car", "TOUR", "150k"</em>) shifted due to comma-delimited misalignments. Cleaned via <code>str.isnumeric()</code>.</li>
+                    <li><strong>Price Formatting & Unpriced Listings:</strong> 35 entries had <em>"Ask For Price"</em> instead of a transaction amount, and valid prices contained thousands commas (e.g. <em>"4,25,000"</em>). Removed "Ask For Price" and stripped commas.</li>
+                    <li><strong>Kilometres Driven Text Suffixes:</strong> Raw values contained string suffixes like <em>"45,000 kms"</em> and in some corrupted rows contained <em>"Petrol"</em>. Extracted numerical tokens, sanitized commas, and coerced to integer.</li>
+                    <li><strong>Missing Fuel Types:</strong> 55 entries lacked powertrain fuel information. Dropped records with null fuel types to preserve high model fidelity.</li>
+                    <li><strong>Extreme Price Outlier:</strong> A <em>Mahindra XUV500 W6</em> was listed at ₹85,00,003 (85 Lakhs), which is an anomalous data-entry artifact for a car in the 8-15 Lakh segment. Filtered out listings exceeding ₹60 Lakhs.</li>
+                    <li><strong>High-Cardinality Model Names:</strong> Raw titles had up to 10 words (e.g. <em>"Hyundai Santro Xing XO eRLX Euro III"</em>). Standardized to the first 3 tokens (e.g. <em>"Hyundai Santro Xing"</em>) to avoid categorical sparsity while preserving model uniqueness.</li>
+                    <li><strong>Duplicates:</strong> 96 redundant duplicate listings were detected and purged.</li>
+                </ul>
+
+                <div class="row g-3 mt-3">
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border text-center">
+                            <span class="text-muted small d-block">Raw Listing Records</span>
+                            <h4 class="fw-bold text-dark mb-0">892</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border text-center">
+                            <span class="text-muted small d-block">Corrupted / Outliers Purged</span>
+                            <h4 class="fw-bold text-danger mb-0">173</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border text-center">
+                            <span class="text-muted small d-block">Cleaned Training Listings</span>
+                            <h4 class="fw-bold text-success mb-0">719</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Feature Engineering & ML -->
+        <div class="tab-pane fade" id="tab-models" role="tabpanel">
+            <div class="custom-card p-4 mb-4">
+                <h4 class="font-heading fw-bold text-dark mb-3">3. Feature Engineering & Model Architecture</h4>
+                <p class="text-secondary small">
+                    To capture depreciation dynamics and non-linear patterns, the following feature transformations and encoding mechanisms were designed:
+                </p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <h6 class="fw-bold text-primary mb-1"><i class="fa-solid fa-code me-1"></i> Feature Engineering</h6>
+                            <ul class="text-secondary small mb-0">
+                                <li><code>vehicle_age = 2024 - year</code> (Direct measure of chronological depreciation).</li>
+                                <li><code>kms_per_year = kms_driven / max(vehicle_age, 1)</code> (Identifies intense commercial vs. light personal usage).</li>
+                                <li><code>usage_category</code> (Low Usage &lt; 35k km, Moderate 35k-75k km, High &gt; 75k km).</li>
+                                <li>Standardized 3-token model naming.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <h6 class="fw-bold text-primary mb-1"><i class="fa-solid fa-cubes me-1"></i> Preprocessing Pipeline</h6>
+                            <ul class="text-secondary small mb-0">
+                                <li><code>ColumnTransformer</code> with <code>OneHotEncoder(handle_unknown='ignore', sparse_output=False)</code> for categorical variables (<code>name</code>, <code>company</code>, <code>fuel_type</code>).</li>
+                                <li>Numerical passthrough for continuous features (<code>year</code>, <code>kms_driven</code>).</li>
+                                <li>Guarantees zero inference downtime even when encountering unseen combinations in production.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="font-heading fw-bold text-dark mb-2">Evaluated Algorithms Rationale</h5>
+                <div class="table-responsive">
+                    <table class="table table-custom align-middle small">
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Mathematical Basis</th>
+                                <th>Key Hyperparameters</th>
+                                <th>Strengths for Used Car Valuation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Linear Regression</strong></td>
+                                <td>Ordinary Least Squares (OLS) minimization</td>
+                                <td>Default OLS parameters</td>
+                                <td>High interpretability, stable baseline for additive price components.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ridge Regression</strong></td>
+                                <td>L2 Tikhonov Regularization</td>
+                                <td><code>alpha=10.0</code></td>
+                                <td>Prevents multicollinearity among categorical one-hot indicators.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lasso Regression</strong></td>
+                                <td>L1 Regularization</td>
+                                <td><code>alpha=100.0, max_iter=2000</code></td>
+                                <td>Performs feature selection by driving zero-impact coefficients to zero.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Decision Tree</strong></td>
+                                <td>Recursive binary variance reduction</td>
+                                <td><code>max_depth=12, min_samples_split=5</code></td>
+                                <td>Captures non-linear thresholds and brand segmentation tiers.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Random Forest</strong></td>
+                                <td>Bagging ensemble of bootstrapped trees</td>
+                                <td><code>n_estimators=180, max_depth=16</code></td>
+                                <td>Reduces tree variance and handles interactions without overfitting.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gradient Boosting</strong></td>
+                                <td>Sequential residual boosting</td>
+                                <td><code>n_estimators=150, lr=0.1, depth=5</code></td>
+                                <td>Iteratively corrects prediction residuals for subtle price shifts.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 4: Evaluation & Diagnostics -->
+        <div class="tab-pane fade" id="tab-eval" role="tabpanel">
+            <div class="custom-card p-4 mb-4">
+                <h4 class="font-heading fw-bold text-dark mb-3">4. Evaluation Metrics & Diagnostic Analysis</h4>
+                
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border">
+                            <h6 class="fw-bold text-primary mb-1">R² (Coefficient of Determination)</h6>
+                            <p class="small text-muted mb-0">
+                                Measures the proportion of variance in vehicle resale prices predictable from the model inputs. Higher is better (range 0 to 1).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border">
+                            <h6 class="fw-bold text-warning mb-1">MAE (Mean Absolute Error)</h6>
+                            <p class="small text-muted mb-0">
+                                Average absolute difference between actual listed prices and predicted valuations in Indian Rupees (₹).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border">
+                            <h6 class="fw-bold text-danger mb-1">RMSE (Root Mean Squared Error)</h6>
+                            <p class="small text-muted mb-0">
+                                Penalizes large outlier deviations heavily, serving as a sensitivity metric for high-value luxury errors.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="font-heading fw-bold text-dark mb-2">Key Diagnostic Findings:</h5>
+                <ul class="text-secondary small">
+                    <li><strong>Residual Symmetry:</strong> The residual distribution plot confirms that prediction errors are clustered tightly around ₹0, demonstrating homoscedasticity across mainstream budget vehicles (₹1.5L to ₹6.0L).</li>
+                    <li><strong>Cross-Validation Consistency:</strong> 5-Fold cross validation demonstrated low standard deviation across folds (&plusmn;0.06), demonstrating that the pipeline generalizes well across different subsets of data without severe data leakage.</li>
+                    <li><strong>Luxury Asymmetry:</strong> Prediction variance is slightly higher on premium luxury models (Audi, BMW, Jaguar) due to lower sample density in the historical listing archive.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tab 5: Market Insights & Architecture -->
+        <div class="tab-pane fade" id="tab-market" role="tabpanel">
+            <div class="custom-card p-4 mb-4">
+                <h4 class="font-heading fw-bold text-dark mb-3">5. Key Findings & System Architecture</h4>
+
+                <h5 class="font-heading fw-bold text-dark mb-2">Empirical Market Findings:</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <h6 class="fw-bold text-primary mb-1"><i class="fa-solid fa-crown me-1"></i> Brand Depreciation Profiles</h6>
+                            <p class="small text-muted mb-0">
+                                Mass-market domestic leaders (<strong>Maruti Suzuki, Hyundai</strong>) demonstrate superior secondary liquidity and retain 60-70% of value after 5 years. Premium brands (Audi, BMW) experience aggressive initial percentage depreciation despite high nominal rupee values.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-gas-pump me-1"></i> Fuel Type Dynamics</h6>
+                            <p class="small text-muted mb-0">
+                                Diesel vehicles command a higher average market resale price (₹ 4.8L vs ₹ 3.3L for Petrol) due to commercial demand, longer engine lifespan expectations, and higher highway mileage.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="font-heading fw-bold text-dark mb-2">Production Architecture:</h5>
+                <pre class="bg-dark text-white p-3 rounded-3 small"><code>vichel/
+├── data/
+│   ├── raw/quikr_car.csv                 # Raw historical used car listings
+│   └── processed/cleaned_car_data.csv    # Cleaned, engineered dataset (719 rows, 10 cols)
+├── models/
+│   ├── vehicle_price_model.pkl           # Production Scikit-Learn Pipeline
+│   ├── brand_models.json                 # Brand-to-Model hierarchy
+│   ├── model_metrics.json                # Benchmark metrics for all algorithms
+│   └── market_summary.json               # Cached market KPIs & distribution data
+├── src/
+│   ├── preprocess.py                     # Data cleaning & feature engineering
+│   ├── train_models.py                   # Model training, CV & plot generation
+│   └── analytics.py                      # Market statistics & comparison engine
+├── static/
+│   ├── css/style.css                     # Modern custom styling & design system
+│   ├── js/app.js                         # Dynamic frontend interactions
+│   └── img/                              # Diagnostic evaluation charts
+├── templates/
+│   ├── base.html                         # Master layout with navbar & footer
+│   ├── index.html                        # Resale price & purchase depreciation estimator
+│   ├── compare.html                      # Side-by-side vehicle comparator
+│   ├── models_eval.html                  # Machine learning benchmark & plots
+│   ├── explorer.html                     # Historical listings search & filter
+│   └── documentation.html                # Project guide reports portal
+└── app.py                                # Flask REST API & Web Application</code></pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

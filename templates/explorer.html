@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Dataset Explorer - AutoValuate AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-2 border-bottom">
+        <div>
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-primary-subtle text-primary rounded-pill mb-2 small fw-semibold">
+                <i class="fa-solid fa-database"></i> Verified Records
+            </div>
+            <h2 class="font-heading fw-bold text-dark mb-1">Historical Vehicle Listings Explorer</h2>
+            <p class="text-muted small mb-0">Browse, filter, and inspect the cleaned and engineered used car dataset used for model training</p>
+        </div>
+        <div class="mt-3 mt-md-0">
+            <span class="badge bg-light text-secondary border px-3 py-2 fs-7" id="recordCountBadge">
+                Showing {{ total_records }} listings
+            </span>
+        </div>
+    </div>
+
+    <!-- Filter Control Card -->
+    <div class="custom-card p-3 mb-4">
+        <div class="row g-3">
+            <div class="col-md-5">
+                <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                    <input type="text" class="form-control" id="searchKeyword" placeholder="Search by model or variant (e.g. Swift, City, EcoSport)...">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <select class="form-select" id="filterCompany">
+                    <option value="">All Brands ({{ companies|length }})</option>
+                    {% for c in companies %}
+                    <option value="{{ c }}">{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="filterFuel">
+                    <option value="">All Fuel Types</option>
+                    {% for f in fuel_types %}
+                    <option value="{{ f }}">{{ f }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="custom-card p-3">
+        <div class="table-responsive" style="max-height: 650px; overflow-y: auto;">
+            <table class="table table-custom align-middle" id="explorerTable">
+                <thead class="sticky-top bg-white">
+                    <tr>
+                        <th>#</th>
+                        <th>Model Name</th>
+                        <th>Brand</th>
+                        <th class="text-center">Year</th>
+                        <th class="text-center">Age</th>
+                        <th class="text-end">Odometer</th>
+                        <th class="text-center">Fuel</th>
+                        <th class="text-end">Listing Price (₹)</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    {% for r in records %}
+                    <tr class="listing-row" data-company="{{ r.company }}" data-fuel="{{ r.fuel_type }}" data-name="{{ r.name|lower }}">
+                        <td class="text-muted small">{{ loop.index }}</td>
+                        <td class="fw-semibold text-dark">{{ r.name }}</td>
+                        <td><span class="badge bg-light text-dark border">{{ r.company }}</span></td>
+                        <td class="text-center">{{ r.year }}</td>
+                        <td class="text-center small text-muted">{{ r.vehicle_age }} yrs</td>
+                        <td class="text-end text-muted">{{ "{:,}".format(r.kms_driven) }} km</td>
+                        <td class="text-center">
+                            <span class="badge {% if r.fuel_type == 'Petrol' %}bg-primary-subtle text-primary{% elif r.fuel_type == 'Diesel' %}bg-success-subtle text-success{% else %}bg-warning-subtle text-warning{% endif %}">
+                                {{ r.fuel_type }}
+                            </span>
+                        </td>
+                        <td class="text-end fw-bold text-primary">₹ {{ "{:,}".format(r.Price) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const searchInput = document.getElementById('searchKeyword');
+        const filterCompany = document.getElementById('filterCompany');
+        const filterFuel = document.getElementById('filterFuel');
+        const rows = document.querySelectorAll('.listing-row');
+        const countBadge = document.getElementById('recordCountBadge');
+
+        function applyFilters() {
+            const query = searchInput.value.toLowerCase().trim();
+            const selectedCompany = filterCompany.value;
+            const selectedFuel = filterFuel.value;
+
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const rowCompany = row.getAttribute('data-company');
+                const rowFuel = row.getAttribute('data-fuel');
+                const rowName = row.getAttribute('data-name');
+
+                const matchQuery = !query || rowName.includes(query) || rowCompany.toLowerCase().includes(query);
+                const matchCompany = !selectedCompany || rowCompany === selectedCompany;
+                const matchFuel = !selectedFuel || rowFuel === selectedFuel;
+
+                if (matchQuery && matchCompany && matchFuel) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            countBadge.textContent = `Showing ${visibleCount} listings`;
+        }
+
+        searchInput.addEventListener('input', applyFilters);
+        filterCompany.addEventListener('change', applyFilters);
+        filterFuel.addEventListener('change', applyFilters);
+    });
+</script>
+{% endblock %}

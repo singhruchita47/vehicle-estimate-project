@@ -1,0 +1,461 @@
+{
+    "kpis": {
+        "total_listings": 719,
+        "avg_price": 390894.73,
+        "median_price": 290000,
+        "avg_kms": 46789.9,
+        "median_kms": 42000,
+        "avg_age": 11.7,
+        "top_brand": "Maruti",
+        "top_fuel": "Petrol"
+    },
+    "brand_stats": [
+        {
+            "brand": "Maruti",
+            "count": 199,
+            "avg_price": 272623,
+            "median_price": 230000,
+            "min_price": 30000,
+            "max_price": 1000000,
+            "avg_kms": 43988
+        },
+        {
+            "brand": "Hyundai",
+            "count": 129,
+            "avg_price": 321887,
+            "median_price": 280000,
+            "min_price": 45000,
+            "max_price": 1200000,
+            "avg_kms": 38682
+        },
+        {
+            "brand": "Mahindra",
+            "count": 77,
+            "avg_price": 518166,
+            "median_price": 425000,
+            "min_price": 130000,
+            "max_price": 1299000,
+            "avg_kms": 47340
+        },
+        {
+            "brand": "Tata",
+            "count": 61,
+            "avg_price": 196902,
+            "median_price": 150000,
+            "min_price": 32000,
+            "max_price": 650000,
+            "avg_kms": 72868
+        },
+        {
+            "brand": "Honda",
+            "count": 51,
+            "avg_price": 348901,
+            "median_price": 299000,
+            "min_price": 65000,
+            "max_price": 860000,
+            "avg_kms": 51391
+        },
+        {
+            "brand": "Toyota",
+            "count": 34,
+            "avg_price": 502352,
+            "median_price": 350000,
+            "min_price": 150000,
+            "max_price": 1525000,
+            "avg_kms": 65954
+        },
+        {
+            "brand": "Chevrolet",
+            "count": 33,
+            "avg_price": 196845,
+            "median_price": 150000,
+            "min_price": 80000,
+            "max_price": 490000,
+            "avg_kms": 47986
+        },
+        {
+            "brand": "Ford",
+            "count": 26,
+            "avg_price": 488615,
+            "median_price": 477499,
+            "min_price": 45000,
+            "max_price": 2900000,
+            "avg_kms": 42565
+        },
+        {
+            "brand": "Renault",
+            "count": 26,
+            "avg_price": 449573,
+            "median_price": 442499,
+            "min_price": 244999,
+            "max_price": 800000,
+            "avg_kms": 32463
+        },
+        {
+            "brand": "Volkswagen",
+            "count": 17,
+            "avg_price": 421176,
+            "median_price": 350000,
+            "min_price": 199999,
+            "max_price": 1200000,
+            "avg_kms": 45813
+        },
+        {
+            "brand": "Audi",
+            "count": 10,
+            "avg_price": 1554700,
+            "median_price": 1504500,
+            "min_price": 500000,
+            "max_price": 3100000,
+            "avg_kms": 27395
+        },
+        {
+            "brand": "Skoda",
+            "count": 10,
+            "avg_price": 276448,
+            "median_price": 261000,
+            "min_price": 110000,
+            "max_price": 530000,
+            "avg_kms": 53206
+        },
+        {
+            "brand": "BMW",
+            "count": 8,
+            "avg_price": 1049875,
+            "median_price": 1050000,
+            "min_price": 600000,
+            "max_price": 1600000,
+            "avg_kms": 45502
+        },
+        {
+            "brand": "Datsun",
+            "count": 6,
+            "avg_price": 259166,
+            "median_price": 245000,
+            "min_price": 235000,
+            "max_price": 299999,
+            "avg_kms": 12150
+        },
+        {
+            "brand": "Mercedes",
+            "count": 6,
+            "avg_price": 1170666,
+            "median_price": 1312500,
+            "min_price": 399000,
+            "max_price": 2000000,
+            "avg_kms": 32833
+        },
+        {
+            "brand": "Nissan",
+            "count": 6,
+            "avg_price": 460666,
+            "median_price": 330000,
+            "min_price": 179000,
+            "max_price": 1200000,
+            "avg_kms": 43466
+        },
+        {
+            "brand": "Mitsubishi",
+            "count": 5,
+            "avg_price": 1263000,
+            "median_price": 1490000,
+            "min_price": 85000,
+            "max_price": 1725000,
+            "avg_kms": 43962
+        },
+        {
+            "brand": "Fiat",
+            "count": 3,
+            "avg_price": 121500,
+            "median_price": 120000,
+            "min_price": 75000,
+            "max_price": 169500,
+            "avg_kms": 55400
+        },
+        {
+            "brand": "Hindustan",
+            "count": 3,
+            "avg_price": 303333,
+            "median_price": 90000,
+            "min_price": 70000,
+            "max_price": 750000,
+            "avg_kms": 87333
+        },
+        {
+            "brand": "Force",
+            "count": 2,
+            "avg_price": 565000,
+            "median_price": 565000,
+            "min_price": 550000,
+            "max_price": 580000,
+            "avg_kms": 71600
+        },
+        {
+            "brand": "Jaguar",
+            "count": 2,
+            "avg_price": 2495000,
+            "median_price": 2495000,
+            "min_price": 2190000,
+            "max_price": 2800000,
+            "avg_kms": 18750
+        },
+        {
+            "brand": "Mini",
+            "count": 2,
+            "avg_price": 1891111,
+            "median_price": 1891111,
+            "min_price": 1891111,
+            "max_price": 1891111,
+            "avg_kms": 13250
+        },
+        {
+            "brand": "Jeep",
+            "count": 1,
+            "avg_price": 950000,
+            "median_price": 950000,
+            "min_price": 950000,
+            "max_price": 950000,
+            "avg_kms": 3528
+        },
+        {
+            "brand": "Land",
+            "count": 1,
+            "avg_price": 2100000,
+            "median_price": 2100000,
+            "min_price": 2100000,
+            "max_price": 2100000,
+            "avg_kms": 30000
+        },
+        {
+            "brand": "Volvo",
+            "count": 1,
+            "avg_price": 1850000,
+            "median_price": 1850000,
+            "min_price": 1850000,
+            "max_price": 1850000,
+            "avg_kms": 42000
+        }
+    ],
+    "fuel_stats": [
+        {
+            "fuel_type": "Petrol",
+            "count": 388,
+            "avg_price": 304757,
+            "median_price": 230000,
+            "avg_kms": 37954
+        },
+        {
+            "fuel_type": "Diesel",
+            "count": 329,
+            "avg_price": 493609,
+            "median_price": 390000,
+            "avg_kms": 56795
+        },
+        {
+            "fuel_type": "LPG",
+            "count": 2,
+            "avg_price": 205000,
+            "median_price": 205000,
+            "avg_kms": 115000
+        }
+    ],
+    "age_stats": [
+        {
+            "bracket": "4-6 Years (Prime)",
+            "count": 44,
+            "avg_price": 597056,
+            "median_price": 465000,
+            "avg_kms": 14104
+        },
+        {
+            "bracket": "7-10 Years (Mid-Life)",
+            "count": 287,
+            "avg_price": 494144,
+            "median_price": 399999,
+            "avg_kms": 43637
+        },
+        {
+            "bracket": "11-15 Years (Matured)",
+            "count": 280,
+            "avg_price": 351216,
+            "median_price": 245000,
+            "avg_kms": 50215
+        },
+        {
+            "bracket": "16+ Years (Vintage/High Age)",
+            "count": 108,
+            "avg_price": 135395,
+            "median_price": 95000,
+            "avg_kms": 59600
+        }
+    ],
+    "kms_stats": [
+        {
+            "bracket": "Under 25k kms",
+            "count": 170,
+            "avg_price": 494136,
+            "median_price": 375000
+        },
+        {
+            "bracket": "25k - 50k kms",
+            "count": 309,
+            "avg_price": 399809,
+            "median_price": 310000
+        },
+        {
+            "bracket": "50k - 80k kms",
+            "count": 165,
+            "avg_price": 294750,
+            "median_price": 230000
+        },
+        {
+            "bracket": "80k - 150k kms",
+            "count": 63,
+            "avg_price": 341429,
+            "median_price": 230000
+        },
+        {
+            "bracket": "Over 150k kms",
+            "count": 12,
+            "avg_price": 280416,
+            "median_price": 235000
+        }
+    ],
+    "popular_models": [
+        {
+            "model": "Maruti Suzuki Swift",
+            "company": "Maruti",
+            "count": 44,
+            "avg_price": 282515,
+            "median_price": 250000,
+            "min_price": 120000,
+            "max_price": 650000
+        },
+        {
+            "model": "Maruti Suzuki Alto",
+            "company": "Maruti",
+            "count": 40,
+            "avg_price": 203725,
+            "median_price": 217000,
+            "min_price": 42000,
+            "max_price": 425000
+        },
+        {
+            "model": "Maruti Suzuki Wagon",
+            "company": "Maruti",
+            "count": 25,
+            "avg_price": 185279,
+            "median_price": 145000,
+            "min_price": 53000,
+            "max_price": 395000
+        },
+        {
+            "model": "Maruti Suzuki Ertiga",
+            "company": "Maruti",
+            "count": 15,
+            "avg_price": 576646,
+            "median_price": 524999,
+            "min_price": 389700,
+            "max_price": 1000000
+        },
+        {
+            "model": "Hyundai Santro Xing",
+            "company": "Hyundai",
+            "count": 14,
+            "avg_price": 96785,
+            "median_price": 86500,
+            "min_price": 45000,
+            "max_price": 179000
+        },
+        {
+            "model": "Hyundai Grand i10",
+            "company": "Hyundai",
+            "count": 14,
+            "avg_price": 374642,
+            "median_price": 355000,
+            "min_price": 280000,
+            "max_price": 524999
+        },
+        {
+            "model": "Hyundai Elite i20",
+            "company": "Hyundai",
+            "count": 14,
+            "avg_price": 482785,
+            "median_price": 485000,
+            "min_price": 290000,
+            "max_price": 600000
+        },
+        {
+            "model": "Maruti Suzuki Dzire",
+            "company": "Maruti",
+            "count": 13,
+            "avg_price": 369076,
+            "median_price": 380000,
+            "min_price": 210000,
+            "max_price": 488000
+        },
+        {
+            "model": "Maruti Suzuki Zen",
+            "company": "Maruti",
+            "count": 13,
+            "avg_price": 89692,
+            "median_price": 85000,
+            "min_price": 40000,
+            "max_price": 149000
+        },
+        {
+            "model": "Honda City 1.5",
+            "company": "Honda",
+            "count": 12,
+            "avg_price": 253083,
+            "median_price": 254500,
+            "min_price": 90000,
+            "max_price": 549000
+        },
+        {
+            "model": "Honda City",
+            "company": "Honda",
+            "count": 11,
+            "avg_price": 493090,
+            "median_price": 544999,
+            "min_price": 65000,
+            "max_price": 750000
+        },
+        {
+            "model": "Toyota Corolla Altis",
+            "company": "Toyota",
+            "count": 10,
+            "avg_price": 350099,
+            "median_price": 294999,
+            "min_price": 185000,
+            "max_price": 790000
+        },
+        {
+            "model": "Maruti Suzuki Omni",
+            "company": "Maruti",
+            "count": 9,
+            "avg_price": 127888,
+            "median_price": 120000,
+            "min_price": 35999,
+            "max_price": 240000
+        },
+        {
+            "model": "Tata Indigo eCS",
+            "company": "Tata",
+            "count": 8,
+            "avg_price": 213125,
+            "median_price": 215000,
+            "min_price": 95000,
+            "max_price": 320000
+        },
+        {
+            "model": "Tata Indica V2",
+            "company": "Tata",
+            "count": 8,
+            "avg_price": 86249,
+            "median_price": 90000,
+            "min_price": 35000,
+            "max_price": 150000
+        }
+    ]
+}
