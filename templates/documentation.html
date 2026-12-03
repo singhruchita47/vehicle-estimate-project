@@ -104,7 +104,7 @@
                             <tr>
                                 <td><strong>Obj 6</strong></td>
                                 <td>Develop and compare multiple machine learning regression models.</td>
-                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> Trained & evaluated Linear Regression, Ridge, Lasso, Decision Tree, Random Forest, Gradient Boosting.</td>
+                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> Trained & evaluated 3 core models: Linear Regression, Decision Tree, and Random Forest (Winner).</td>
                             </tr>
                             <tr>
                                 <td><strong>Obj 7</strong></td>
@@ -217,39 +217,21 @@
                         <tbody>
                             <tr>
                                 <td><strong>Linear Regression</strong></td>
-                                <td>Ordinary Least Squares (OLS) minimization</td>
+                                <td>Ordinary Least Squares (OLS) linear fit</td>
                                 <td>Default OLS parameters</td>
-                                <td>High interpretability, stable baseline for additive price components.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Ridge Regression</strong></td>
-                                <td>L2 Tikhonov Regularization</td>
-                                <td><code>alpha=10.0</code></td>
-                                <td>Prevents multicollinearity among categorical one-hot indicators.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Lasso Regression</strong></td>
-                                <td>L1 Regularization</td>
-                                <td><code>alpha=100.0, max_iter=2000</code></td>
-                                <td>Performs feature selection by driving zero-impact coefficients to zero.</td>
+                                <td>Fast linear baseline, but assumes car age and price decrease purely linearly.</td>
                             </tr>
                             <tr>
                                 <td><strong>Decision Tree</strong></td>
                                 <td>Recursive binary variance reduction</td>
                                 <td><code>max_depth=12, min_samples_split=5</code></td>
-                                <td>Captures non-linear thresholds and brand segmentation tiers.</td>
+                                <td>Captures non-linear price cliffs, though a single tree can overfit noisy splits.</td>
                             </tr>
-                            <tr>
-                                <td><strong>Random Forest</strong></td>
-                                <td>Bagging ensemble of bootstrapped trees</td>
-                                <td><code>n_estimators=180, max_depth=16</code></td>
-                                <td>Reduces tree variance and handles interactions without overfitting.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Gradient Boosting</strong></td>
-                                <td>Sequential residual boosting</td>
-                                <td><code>n_estimators=150, lr=0.1, depth=5</code></td>
-                                <td>Iteratively corrects prediction residuals for subtle price shifts.</td>
+                            <tr class="table-primary-subtle">
+                                <td><strong>Random Forest (Winner 🏆)</strong></td>
+                                <td>Bagging ensemble of 100 bootstrapped trees</td>
+                                <td><code>n_estimators=100, max_features=0.5</code></td>
+                                <td>Handles non-linear age/mileage patterns across multiple trees and averages them for highest R² and lowest MAE/RMSE.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -329,10 +311,10 @@
 │   ├── raw/quikr_car.csv                 # Raw historical used car listings
 │   └── processed/cleaned_car_data.csv    # Cleaned, engineered dataset (719 rows, 10 cols)
 ├── models/
-│   ├── vehicle_price_model.pkl           # Production Scikit-Learn Pipeline
+│   ├── vehicle_price_model.pkl           # Production Random Forest Pipeline
+│   ├── random_forest_model.json          # Compact JSON trees for serverless inference
 │   ├── brand_models.json                 # Brand-to-Model hierarchy
-│   ├── model_metrics.json                # Benchmark metrics for all algorithms
-│   └── market_summary.json               # Cached market KPIs & distribution data
+│   └── model_metrics.json                # Benchmark metrics for the 3 models
 ├── src/
 │   ├── preprocess.py                     # Data cleaning & feature engineering
 │   ├── train_models.py                   # Model training, CV & plot generation

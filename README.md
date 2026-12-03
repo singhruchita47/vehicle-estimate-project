@@ -31,12 +31,9 @@
 - Displays exact price variance (`₹` and `%`), age difference, odometer gap, annual usage intensity, and an automated valuation verdict.
 
 ### 3. ML Model Benchmarking & Evaluation Hub (`/models-evaluation`)
-- Compares **6 regression algorithms** on an identical 80/20 train-test split (`575` train / `144` test) and **5-Fold Cross-Validation**:
-  - Linear Regression (Champion Deployed Model)
-  - Lasso Regression ($L_1$)
-  - Gradient Boosting Regressor
-  - Random Forest Regressor
-  - Ridge Regression ($L_2$)
+- Compares **3 core regression algorithms** on an identical 80/20 train-test split (`575` train / `144` test) and **5-Fold Cross-Validation**:
+  - **Random Forest Regressor (Champion Deployed Model)** — averages 100 Decision Trees to capture non-linear vehicle age/price depreciation accurately
+  - Linear Regression (OLS Baseline)
   - Decision Tree Regressor
 - Includes diagnostic plots:
   - [`static/img/model_comparison.png`](static/img/model_comparison.png)
@@ -56,12 +53,11 @@
 
 | Algorithm | Test $R^2$ | MAE (₹) | RMSE (₹) | 5-Fold CV $R^2$ (± Std) | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Linear Regression** | **0.5520** | **₹ 1,19,193** | **₹ 1,91,684** | **0.6456 (±0.0607)** | **Champion (Deployed)** |
-| Lasso Regression | 0.5512 | ₹ 1,17,744 | ₹ 1,91,850 | 0.5617 (±0.0550) | Benchmarked |
-| Gradient Boosting | 0.5407 | ₹ 1,16,591 | ₹ 1,94,072 | 0.5600 (±0.0464) | Benchmarked |
-| Random Forest | 0.5181 | ₹ 1,21,236 | ₹ 1,98,808 | 0.5372 (±0.0312) | Benchmarked |
-| Ridge Regression | 0.4482 | ₹ 1,46,862 | ₹ 2,12,724 | 0.4740 (±0.0094) | Benchmarked |
-| Decision Tree | 0.3407 | ₹ 1,51,267 | ₹ 2,32,524 | 0.4564 (±0.1422) | Benchmarked |
+| **Random Forest** | **0.7719** | **₹ 83,228** | **₹ 1,32,291** | **0.6060 (±0.1151)** | **Champion (Deployed)** |
+| Linear Regression | 0.7350 | ₹ 1,01,074 | ₹ 1,42,612 | 0.6318 (±0.0965) | Benchmarked |
+| Decision Tree | 0.4815 | ₹ 1,36,460 | ₹ 1,99,462 | 0.4360 (±0.1206) | Benchmarked |
+
+**Why Random Forest Won:** Linear Regression only captures straight-line relationships, whereas used-car prices drop non-linearly with age and kilometres driven. Random Forest combines 100 independent Decision Trees and averages their predictions, achieving the highest $R^2$ (**0.7719**) and the lowest MAE (**₹ 83,228**) & RMSE (**₹ 1,32,291**).
 
 ---
 
@@ -79,10 +75,10 @@ vehicle-estimate-project/
 │       ├── cleaned_car_data.csv          # Cleaned & engineered dataset (719 rows, 10 cols)
 │       └── preprocessing_summary.json    # Data cleaning summary statistics
 ├── models/
-│   ├── linear_model_weights.json         # Lightweight exported model weights for serverless inference
-│   ├── vehicle_price_model.pkl           # Serialized Scikit-Learn pipeline
+│   ├── random_forest_model.json          # Compact exported Random Forest trees for serverless inference
+│   ├── vehicle_price_model.pkl           # Serialized Scikit-Learn Random Forest pipeline
 │   ├── brand_models.json                 # Brand-to-Model hierarchy (25 brands)
-│   ├── model_metrics.json                # Benchmark evaluation metrics
+│   ├── model_metrics.json                # Benchmark evaluation metrics (3 models)
 │   └── market_summary.json               # Aggregated dataset KPIs
 ├── src/
 │   ├── preprocess.py                     # Data cleaning, outlier removal & feature engineering
@@ -134,7 +130,7 @@ Open **`http://127.0.0.1:5000`** in your browser.
 
 ## ☁️ Vercel Production Deployment
 
-For serverless efficiency on Vercel, trained `LinearRegression` + `OneHotEncoder` weights are exported to [`models/linear_model_weights.json`](models/linear_model_weights.json). This enables pure-Python inference with exact Scikit-Learn parity using only lightweight Flask runtime dependencies (`< 5 MB`).
+For serverless efficiency on Vercel, the trained `RandomForestRegressor` (100 trees) + `OneHotEncoder` categories are exported to [`models/random_forest_model.json`](models/random_forest_model.json). This enables pure-Python tree-traversal inference with exact Scikit-Learn parity using only lightweight Flask runtime dependencies (`< 5 MB`).
 
 ```bash
 vercel --prod

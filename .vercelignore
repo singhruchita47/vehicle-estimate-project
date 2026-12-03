@@ -6,3 +6,4 @@ venv/
 data/raw/
 reports/
 models/vehicle_price_model.pkl
+*.pptx

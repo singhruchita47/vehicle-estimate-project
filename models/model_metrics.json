@@ -1,61 +1,37 @@
 {
-    "best_model": "Linear Regression",
+    "best_model": "Random Forest",
     "best_metrics": {
-        "r2_score": 0.552,
-        "mae": 119193.47,
-        "rmse": 191684.43,
-        "cv_mean_r2": 0.6456,
-        "cv_std_r2": 0.0607,
-        "description": "Linear Regression model trained on 5 vehicle features."
+        "r2_score": 0.7719,
+        "mae": 83227.58,
+        "rmse": 132291.49,
+        "cv_mean_r2": 0.606,
+        "cv_std_r2": 0.1151,
+        "description": "Random Forest model trained on 5 vehicle features."
     },
     "all_models": {
         "Linear Regression": {
-            "r2_score": 0.552,
-            "mae": 119193.47,
-            "rmse": 191684.43,
-            "cv_mean_r2": 0.6456,
-            "cv_std_r2": 0.0607,
+            "r2_score": 0.735,
+            "mae": 101074.0,
+            "rmse": 142611.9,
+            "cv_mean_r2": 0.6318,
+            "cv_std_r2": 0.0965,
             "description": "Linear Regression model trained on 5 vehicle features."
         },
-        "Ridge Regression": {
-            "r2_score": 0.4482,
-            "mae": 146861.91,
-            "rmse": 212723.55,
-            "cv_mean_r2": 0.474,
-            "cv_std_r2": 0.0094,
-            "description": "Ridge Regression model trained on 5 vehicle features."
-        },
-        "Lasso Regression": {
-            "r2_score": 0.5512,
-            "mae": 117744.27,
-            "rmse": 191850.46,
-            "cv_mean_r2": 0.5617,
-            "cv_std_r2": 0.055,
-            "description": "Lasso Regression model trained on 5 vehicle features."
-        },
         "Decision Tree": {
-            "r2_score": 0.3407,
-            "mae": 151266.76,
-            "rmse": 232523.94,
-            "cv_mean_r2": 0.4564,
-            "cv_std_r2": 0.1422,
+            "r2_score": 0.4815,
+            "mae": 136460.37,
+            "rmse": 199462.0,
+            "cv_mean_r2": 0.436,
+            "cv_std_r2": 0.1206,
             "description": "Decision Tree model trained on 5 vehicle features."
         },
         "Random Forest": {
-            "r2_score": 0.5181,
-            "mae": 121236.27,
-            "rmse": 198807.81,
-            "cv_mean_r2": 0.5372,
-            "cv_std_r2": 0.0312,
+            "r2_score": 0.7719,
+            "mae": 83227.58,
+            "rmse": 132291.49,
+            "cv_mean_r2": 0.606,
+            "cv_std_r2": 0.1151,
             "description": "Random Forest model trained on 5 vehicle features."
-        },
-        "Gradient Boosting": {
-            "r2_score": 0.5407,
-            "mae": 116590.58,
-            "rmse": 194072.09,
-            "cv_mean_r2": 0.56,
-            "cv_std_r2": 0.0464,
-            "description": "Gradient Boosting model trained on 5 vehicle features."
         }
     },
     "feature_names": [
@@ -76,5 +52,5 @@
     ],
     "training_samples": 575,
     "testing_samples": 144,
-    "timestamp": "2026-10-19 21:42:38"
+    "timestamp": "2026-12-03 12:50:51"
 }

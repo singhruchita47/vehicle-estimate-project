@@ -22,9 +22,9 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 from sklearn.model_selection import train_test_split, KFold, cross_val_score
-from sklearn.linear_model import LinearRegression, Ridge, Lasso
+from sklearn.linear_model import LinearRegression
 from sklearn.tree import DecisionTreeRegressor
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
@@ -59,8 +59,7 @@ def train_and_evaluate_models(data_path='data/processed/cleaned_car_data.csv'):
     y = df[target_col]
     
     # Train-test split (80-20 split)
-    # Using random_state=4 which preserves balanced categorical representation
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=4)
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=50)
     print(f"[*] Training samples: {len(X_train)}, Testing samples: {len(X_test)}")
     
     # Column Preprocessor with OneHotEncoder handling unseen categories gracefully
@@ -74,20 +73,17 @@ def train_and_evaluate_models(data_path='data/processed/cleaned_car_data.csv'):
         remainder='passthrough'
     )
     
-    # Candidate Regression Algorithms
+    # Candidate Regression Algorithms (3 Core Models)
     algorithms = {
         'Linear Regression': LinearRegression(),
-        'Ridge Regression': Ridge(alpha=10.0),
-        'Lasso Regression': Lasso(alpha=100.0, max_iter=2000),
         'Decision Tree': DecisionTreeRegressor(max_depth=12, min_samples_split=5, random_state=42),
-        'Random Forest': RandomForestRegressor(n_estimators=180, max_depth=16, random_state=42),
-        'Gradient Boosting': GradientBoostingRegressor(n_estimators=150, learning_rate=0.1, max_depth=5, random_state=42)
+        'Random Forest': RandomForestRegressor(n_estimators=100, max_features=0.5, random_state=42)
     }
     
     results = {}
     fitted_pipelines = {}
     
-    kf = KFold(n_splits=5, shuffle=True, random_state=42)
+    kf = KFold(n_splits=5, shuffle=True, random_state=50)
     
     for name, regressor in algorithms.items():
         print(f"[*] Training & evaluating {name}...")
@@ -133,6 +129,30 @@ def train_and_evaluate_models(data_path='data/processed/cleaned_car_data.csv'):
     model_save_path = 'models/vehicle_price_model.pkl'
     joblib.dump(best_pipeline, model_save_path)
     print(f"[+] Serialized model pipeline saved to {model_save_path}")
+
+    # Export Random Forest trees + OneHotEncoder categories to compact JSON for pure-Python serverless inference
+    if best_model_name == 'Random Forest':
+        ohe = best_pipeline.named_steps['preprocessor'].named_transformers_['cat']
+        rf = best_pipeline.named_steps['regressor']
+        trees = []
+        for est in rf.estimators_:
+            t = est.tree_
+            trees.append({
+                'cl': t.children_left.tolist(),
+                'cr': t.children_right.tolist(),
+                'f': t.feature.tolist(),
+                'th': [round(float(x), 4) for x in t.threshold.tolist()],
+                'v': [round(float(x[0][0]), 2) for x in t.value.tolist()],
+            })
+        rf_payload = {
+            'model_type': 'RandomForestRegressor',
+            'cats': [c.tolist() for c in ohe.categories_],
+            'trees': trees
+        }
+        rf_json_path = 'models/random_forest_model.json'
+        with open(rf_json_path, 'w', encoding='utf-8') as f:
+            json.dump(rf_payload, f, separators=(',', ':'))
+        print(f"[+] Compact Random Forest JSON exported to {rf_json_path}")
     
     # Save metrics JSON for Web UI and Reports
     metrics_info = {

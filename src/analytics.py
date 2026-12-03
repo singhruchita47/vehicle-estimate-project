@@ -14,7 +14,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_PATH = os.path.join(BASE_DIR, 'models', 'vehicle_price_model.pkl')
-WEIGHTS_PATH = os.path.join(BASE_DIR, 'models', 'linear_model_weights.json')
+RF_JSON_PATH = os.path.join(BASE_DIR, 'models', 'random_forest_model.json')
 DATA_PATH = os.path.join(BASE_DIR, 'data', 'processed', 'cleaned_car_data.csv')
 SUMMARY_PATH = os.path.join(BASE_DIR, 'models', 'market_summary.json')
 
@@ -140,15 +140,15 @@ def compute_market_insights():
     return market_summary
 
 _cached_model = None
-_cached_weights = None
+_cached_rf_json = None
 
-def get_weights():
-    """Loads and caches lightweight JSON linear regression weights for serverless inference."""
-    global _cached_weights
-    if _cached_weights is None and os.path.exists(WEIGHTS_PATH):
-        with open(WEIGHTS_PATH, 'r', encoding='utf-8') as f:
-            _cached_weights = json.load(f)
-    return _cached_weights
+def get_rf_json():
+    """Loads and caches compact JSON Random Forest trees for lightweight serverless inference."""
+    global _cached_rf_json
+    if _cached_rf_json is None and os.path.exists(RF_JSON_PATH):
+        with open(RF_JSON_PATH, 'r', encoding='utf-8') as f:
+            _cached_rf_json = json.load(f)
+    return _cached_rf_json
 
 def get_model():
     """Loads and caches the serialized model pipeline."""
@@ -160,38 +160,55 @@ def get_model():
         _cached_model = joblib.load(MODEL_PATH)
     return _cached_model
 
-def _predict_with_weights(weights, company, name, year, kms_driven, fuel_type):
-    """Pure-Python linear regression inference identical to Scikit-Learn ColumnTransformer + LinearRegression."""
-    cats = weights['categories']
-    coef = weights['coef']
-    names = cats['name']
-    companies = cats['company']
-    fuels = cats['fuel_type']
+def _predict_with_random_forest(rf_data, company, name, year, kms_driven, fuel_type):
+    """Pure-Python Random Forest tree-traversal inference matching Scikit-Learn RandomForestRegressor."""
+    cats = rf_data['cats']
+    names, companies, fuels = cats[0], cats[1], cats[2]
+    total_cats = len(names) + len(companies) + len(fuels)
 
-    pred = float(weights['intercept'])
+    # Sparse-like feature lookup without allocating dense zero arrays
+    active_cat_indices = set()
     if name in names:
-        pred += coef[names.index(name)]
-    offset = len(names)
+        active_cat_indices.add(names.index(name))
     if company in companies:
-        pred += coef[offset + companies.index(company)]
-    offset += len(companies)
+        active_cat_indices.add(len(names) + companies.index(company))
     if fuel_type in fuels:
-        pred += coef[offset + fuels.index(fuel_type)]
-    offset += len(fuels)
+        active_cat_indices.add(len(names) + len(companies) + fuels.index(fuel_type))
 
-    pred += coef[offset] * float(year)
-    pred += coef[offset + 1] * float(kms_driven)
-    return pred
+    yr_val = float(year)
+    kms_val = float(kms_driven)
+
+    total_pred = 0.0
+    trees = rf_data['trees']
+    for tree in trees:
+        cl = tree['cl']
+        cr = tree['cr']
+        feat = tree['f']
+        th = tree['th']
+        val = tree['v']
+        node = 0
+        while cl[node] != -1:
+            f_idx = feat[node]
+            if f_idx < total_cats:
+                f_val = 1.0 if f_idx in active_cat_indices else 0.0
+            elif f_idx == total_cats:
+                f_val = yr_val
+            else:
+                f_val = kms_val
+            node = cl[node] if f_val <= th[node] else cr[node]
+        total_pred += val[node]
+
+    return total_pred / len(trees)
 
 def predict_single_car(company, name, year, kms_driven, fuel_type, purchase_price=None):
     """
-    Accepts vehicle parameters and predicts resale price in INR.
+    Accepts vehicle parameters and predicts resale price in INR using Random Forest.
     Optionally accepts original purchase_price to compute depreciation and retained value.
     Returns estimated price, fair range, usage diagnostics, and purchase analysis.
     """
-    weights = get_weights()
-    if weights is not None:
-        pred_val = _predict_with_weights(weights, company, name, year, kms_driven, fuel_type)
+    rf_data = get_rf_json()
+    if rf_data is not None:
+        pred_val = _predict_with_random_forest(rf_data, company, name, year, kms_driven, fuel_type)
     else:
         import pandas as pd
         model = get_model()
