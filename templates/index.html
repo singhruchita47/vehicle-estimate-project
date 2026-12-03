@@ -187,16 +187,57 @@
 
         <!-- Valuation Results Column -->
         <div class="col-lg-6">
-            <!-- Initial State (Placeholder) -->
-            <div id="valuationPlaceholder" class="custom-card p-5 text-center h-100 d-flex flex-column justify-content-center align-items-center">
-                <div class="p-4 bg-primary-subtle text-primary rounded-circle mb-3">
-                    <i class="fa-solid fa-indian-rupee-sign fa-3x"></i>
+            <!-- Initial State (Placeholder with Attractive Car Showcase) -->
+            <div id="valuationPlaceholder" class="custom-card p-4 text-center h-100 d-flex flex-column justify-content-between">
+                <div class="car-showcase-wrapper mb-4">
+                    <img src="{{ url_for('static', filename='img/car_showcase.jpg') }}" alt="Modern Car Showcase" class="car-showcase-img">
+                    <div class="car-showcase-overlay">
+                        <div class="d-flex justify-content-between align-items-end gap-2">
+                            <div>
+                                <span class="badge bg-primary px-2 py-1 rounded-pill mb-1" style="font-size: 0.72rem;">
+                                    <i class="fa-solid fa-sparkles me-1"></i> Random Forest AI Engine
+                                </span>
+                                <h5 class="text-white font-heading fw-bold mb-0">Instant Resale Valuation</h5>
+                            </div>
+                            <span class="badge bg-white text-dark fw-bold px-2 py-1 rounded-pill" style="font-size: 0.75rem;">
+                                R² 0.7719
+                            </span>
+                        </div>
+                    </div>
                 </div>
-                <h4 class="fw-bolder font-heading text-dark">Ready to Valuate Your Car</h4>
-                <p class="text-dark-sub small px-3 mb-4">
-                    Select your car's brand, model, purchase price, manufacturing year, and kilometres driven on the left, then click <strong>"Estimate Resale Price"</strong> to view current resale value and depreciation analysis.
-                </p>
-                <div class="d-flex flex-wrap justify-content-center gap-2">
+
+                <div class="px-2 my-auto">
+                    <h4 class="fw-bolder font-heading text-dark mb-2">Ready to Valuate Your Car</h4>
+                    <p class="text-dark-sub small mb-4">
+                        Select your car's brand, model, purchase price, manufacturing year, and kilometres driven on the left, then click <strong>"Estimate Resale Price"</strong> to view current resale value and depreciation analysis.
+                    </p>
+
+                    <div class="row g-2 text-start mb-4">
+                        <div class="col-4">
+                            <div class="step-mini-card h-100">
+                                <i class="fa-solid fa-car-side text-primary fs-5 mb-1"></i>
+                                <div class="fw-bold text-dark" style="font-size: 0.78rem;">1. Pick Car</div>
+                                <div class="text-dark-sub" style="font-size: 0.7rem;">25 Brands &amp; Models</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="step-mini-card h-100">
+                                <i class="fa-solid fa-indian-rupee-sign text-primary fs-5 mb-1"></i>
+                                <div class="fw-bold text-dark" style="font-size: 0.78rem;">2. Add Bought Price</div>
+                                <div class="text-dark-sub" style="font-size: 0.7rem;">Track Depreciation</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="step-mini-card h-100">
+                                <i class="fa-solid fa-wand-magic-sparkles text-primary fs-5 mb-1"></i>
+                                <div class="fw-bold text-dark" style="font-size: 0.78rem;">3. Get Valuation</div>
+                                <div class="text-dark-sub" style="font-size: 0.7rem;">±12% Fair Range</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2 pt-2 border-top">
                     <span class="hero-stat-pill">
                         <i class="fa-solid fa-shield-halved text-primary"></i> 719+ Historical Listings
                     </span>
