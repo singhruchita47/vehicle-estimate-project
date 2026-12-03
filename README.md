@@ -150,8 +150,7 @@ vercel --prod
 | 6 | Evaluation Report | [`reports/05_EVALUATION_REPORT.md`](reports/05_EVALUATION_REPORT.md) |
 | 7 | Market Analysis Report | [`reports/06_MARKET_ANALYSIS_REPORT.md`](reports/06_MARKET_ANALYSIS_REPORT.md) |
 | 8 | Final Project Report | [`reports/07_FINAL_PROJECT_REPORT.md`](reports/07_FINAL_PROJECT_REPORT.md) |
-| 9 | Presentation Slides & Demo Guide | [`reports/08_PRESENTATION_SLIDES.md`](reports/08_PRESENTATION_SLIDES.md) |
-| 10 | Live Deployed Application | [https://vichel.vercel.app](https://vichel.vercel.app) |
+| 9 | Live Deployed Application | [https://vichel.vercel.app](https://vichel.vercel.app) |
 
 ---
 
