@@ -42,11 +42,6 @@
                 <i class="fa-solid fa-chart-pie me-1"></i> 4. Evaluation & Diagnostics
             </button>
         </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link rounded-pill px-3 py-2 small fw-semibold" id="tab-market-btn" data-bs-toggle="pill" data-bs-target="#tab-market" type="button" role="tab">
-                <i class="fa-solid fa-bullseye me-1"></i> 5. Architecture & Findings
-            </button>
-        </li>
     </ul>
 
     <!-- Tab Contents -->
@@ -118,13 +113,13 @@
                             </tr>
                             <tr>
                                 <td><strong>Obj 9</strong></td>
-                                <td>Develop interactive visualisations to explore used-car market trends.</td>
-                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> Real-time Chart.js interactive charts and high-resolution diagnostic plots.</td>
+                                <td>Develop visualisations to explore vehicle pricing &amp; diagnostic patterns.</td>
+                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> High-resolution model comparison, residual, and depreciation diagnostic plots.</td>
                             </tr>
                             <tr>
                                 <td><strong>Obj 10</strong></td>
                                 <td>Present findings through a dashboard or web application.</td>
-                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> AutoValuate AI web application with 6 dedicated portals.</td>
+                                <td><span class="badge bg-success-subtle text-success">Fulfilled</span> AutoValuate AI web application with 5 dedicated portals.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -274,63 +269,9 @@
                 <h5 class="font-heading fw-bold text-dark mb-2">Key Diagnostic Findings:</h5>
                 <ul class="text-secondary small">
                     <li><strong>Residual Symmetry:</strong> The residual distribution plot confirms that prediction errors are clustered tightly around ₹0, demonstrating homoscedasticity across mainstream budget vehicles (₹1.5L to ₹6.0L).</li>
-                    <li><strong>Cross-Validation Consistency:</strong> 5-Fold cross validation demonstrated low standard deviation across folds (&plusmn;0.06), demonstrating that the pipeline generalizes well across different subsets of data without severe data leakage.</li>
+                    <li><strong>Cross-Validation Consistency:</strong> 5-Fold cross validation demonstrated consistent out-of-sample performance across folds without severe data leakage.</li>
                     <li><strong>Luxury Asymmetry:</strong> Prediction variance is slightly higher on premium luxury models (Audi, BMW, Jaguar) due to lower sample density in the historical listing archive.</li>
                 </ul>
-            </div>
-        </div>
-
-        <!-- Tab 5: Market Insights & Architecture -->
-        <div class="tab-pane fade" id="tab-market" role="tabpanel">
-            <div class="custom-card p-4 mb-4">
-                <h4 class="font-heading fw-bold text-dark mb-3">5. Key Findings & System Architecture</h4>
-
-                <h5 class="font-heading fw-bold text-dark mb-2">Empirical Market Findings:</h5>
-                <div class="row g-3 mb-4">
-                    <div class="col-md-6">
-                        <div class="p-3 bg-light rounded border h-100">
-                            <h6 class="fw-bold text-primary mb-1"><i class="fa-solid fa-crown me-1"></i> Brand Depreciation Profiles</h6>
-                            <p class="small text-muted mb-0">
-                                Mass-market domestic leaders (<strong>Maruti Suzuki, Hyundai</strong>) demonstrate superior secondary liquidity and retain 60-70% of value after 5 years. Premium brands (Audi, BMW) experience aggressive initial percentage depreciation despite high nominal rupee values.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="p-3 bg-light rounded border h-100">
-                            <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-gas-pump me-1"></i> Fuel Type Dynamics</h6>
-                            <p class="small text-muted mb-0">
-                                Diesel vehicles command a higher average market resale price (₹ 4.8L vs ₹ 3.3L for Petrol) due to commercial demand, longer engine lifespan expectations, and higher highway mileage.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <h5 class="font-heading fw-bold text-dark mb-2">Production Architecture:</h5>
-                <pre class="bg-dark text-white p-3 rounded-3 small"><code>vichel/
-├── data/
-│   ├── raw/quikr_car.csv                 # Raw historical used car listings
-│   └── processed/cleaned_car_data.csv    # Cleaned, engineered dataset (719 rows, 10 cols)
-├── models/
-│   ├── vehicle_price_model.pkl           # Production Random Forest Pipeline
-│   ├── random_forest_model.json          # Compact JSON trees for serverless inference
-│   ├── brand_models.json                 # Brand-to-Model hierarchy
-│   └── model_metrics.json                # Benchmark metrics for the 3 models
-├── src/
-│   ├── preprocess.py                     # Data cleaning & feature engineering
-│   ├── train_models.py                   # Model training, CV & plot generation
-│   └── analytics.py                      # Market statistics & comparison engine
-├── static/
-│   ├── css/style.css                     # Modern custom styling & design system
-│   ├── js/app.js                         # Dynamic frontend interactions
-│   └── img/                              # Diagnostic evaluation charts
-├── templates/
-│   ├── base.html                         # Master layout with navbar & footer
-│   ├── index.html                        # Resale price & purchase depreciation estimator
-│   ├── compare.html                      # Side-by-side vehicle comparator
-│   ├── models_eval.html                  # Machine learning benchmark & plots
-│   ├── explorer.html                     # Historical listings search & filter
-│   └── documentation.html                # Project guide reports portal
-└── app.py                                # Flask REST API & Web Application</code></pre>
             </div>
         </div>
     </div>
